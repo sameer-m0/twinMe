@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: twinme-backend
+  
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:twinme}
+    username: ${DB_USER:twinme_user}
+    password: ${DB_PASSWORD:twinme_password}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate # Set to validate since we use schema.sql or migrations
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  
+  sql:
+    init:
+      mode: never # Set to never if we manually setup DB or use container script. Can set to always for local in-memory/setup. Let's use never since we have a direct docker entrypoint initialization or schema validation.
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025} # Defaults to Mailpit or local dev server
+    username: ${MAIL_USERNAME:null}
+    password: ${MAIL_PASSWORD:null}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+# App-specific security configuration parameters
+app:
+  security:
+    jwt:
+      # Secret key (using a safe 256-bit key for local testing, should be overridden in prod)
+      secret: "9a4f2c8d3b7a1e5f8c3d2b1a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e"
+      access-token-expiration-ms: 900000 # 15 minutes
+      refresh-token-expiration-ms: 604800000 # 7 days
+    cors:
+      allowed-origins: "http://localhost:5173" # React Vite dev server
+    verification:
+      email-expiration-ms: 86400000 # 24 hours
+      reset-password-expiration-ms: 3600000 # 1 hour
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: INFO
+    com.twinme.backend: DEBUG
