@@ -9,6 +9,8 @@ import { VerifyEmailPage } from '../pages/VerifyEmailPage';
 import { ForgotPasswordPage } from '../pages/ForgotPasswordPage';
 import { ResetPasswordPage } from '../pages/ResetPasswordPage';
 import { DashboardPage } from '../pages/DashboardPage';
+import { TasksPage } from '../pages/TasksPage';
+import { GoalsPage } from '../pages/GoalsPage';
 import { Box, Typography, Button } from '@mui/material';
 
 // Helper component to check authentication
@@ -107,7 +109,7 @@ export const AppRoutes: React.FC = () => {
         element={
           <PrivateRoute>
             <DashboardLayout>
-              <ModulePlaceholder name="Task Management" />
+              <TasksPage />
             </DashboardLayout>
           </PrivateRoute>
         }
@@ -117,7 +119,7 @@ export const AppRoutes: React.FC = () => {
         element={
           <PrivateRoute>
             <DashboardLayout>
-              <ModulePlaceholder name="Goals Tracker" />
+              <GoalsPage />
             </DashboardLayout>
           </PrivateRoute>
         }
