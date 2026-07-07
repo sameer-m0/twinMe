@@ -47,13 +47,19 @@ public class TaskServiceImpl implements TaskService {
             }
         }
 
-        List<Task> tasks = taskRepository.findFilteredTasks(userId, statusEnum, priorityEnum, category);
+        List<Task> tasks = taskRepository.findByUserId(userId);
+        
+        final TaskStatus finalStatus = statusEnum;
+        final TaskPriority finalPriority = priorityEnum;
         
         // Return top-level tasks only by default, so subtasks are nested inside them.
         // If a filter is applied, we return all matching tasks to avoid hiding them.
         boolean isFiltered = statusEnum != null || priorityEnum != null || (category != null && !category.isEmpty());
         
         return tasks.stream()
+                .filter(t -> finalStatus == null || t.getStatus() == finalStatus)
+                .filter(t -> finalPriority == null || t.getPriority() == finalPriority)
+                .filter(t -> category == null || category.isEmpty() || (t.getCategory() != null && t.getCategory().equalsIgnoreCase(category)))
                 .filter(t -> isFiltered || t.getParentTask() == null)
                 .map(taskMapper::taskToTaskDto)
                 .collect(Collectors.toList());
