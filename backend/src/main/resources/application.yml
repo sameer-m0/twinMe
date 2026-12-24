@@ -42,8 +42,8 @@ spring:
 app:
   security:
     jwt:
-      # Secret key (using a safe 256-bit key for local testing, should be overridden in prod)
-      secret: "9a4f2c8d3b7a1e5f8c3d2b1a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e"
+      # Signing key: set JWT_SECRET in the environment (32+ bytes). Never commit it.
+      secret: ${JWT_SECRET}
       access-token-expiration-ms: 900000 # 15 minutes
       refresh-token-expiration-ms: 604800000 # 7 days
     cors:
